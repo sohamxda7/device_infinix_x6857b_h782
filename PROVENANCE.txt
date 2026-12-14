@@ -1,0 +1,48 @@
+PROVENANCE.txt: every file of this device tree (device_infinix_x6857b_h782, Infinix Note 50x, X6857B), its source and sha256.
+Dump: one 50x phone, archive x50x_dump.zip (firmware X6857B-16.3.0.160SP03, slot _a), zip sha256 b0726a20...f8db. Members used:
+  phone/vendor_tee.tar        sha256 eb1ecbe2131e6b3213b4c7c3f61916c25c2bda90014412613c7a43ce7c01f94f
+  phone/odm_dlkm_modules.tar  sha256 d505b82d10c9ddf0f96925558d64cb862569bafdc8a87d2545a0d0c0b50d31df
+  phone/vendor_boot_active.img sha256 f2b7555168c6b153ec806137c509497e901bc600fd708fb87638a5bfc96e00bc (vendor_boot_a; also vendor_boot_a_50X.img, hashes.txt)
+Dump 2: the same 50x phone, second archive (firmware 160SP03, slot _a); member used: phone/fw/hdl_firmware_00.img.
+RULE: no file below comes from the Note 50s dump, and the 50s tree carries no 50x file. Files marked [OWN TEXT] are written by this project
+(no stock bytes). The trustonic rc is OUR text, byte-identical to the one of x6870_h781 (by design: the 50x decrypts like the 50s; phone-tested 2026-12-14).
+The vendor/etc/vintf/manifest.xml stub is NOT repeated here: it is the common repo's own stub (identical path), merged from mt6878-common.
+No unit-specific value (serial, IMEI, MAC, account) is in this tree: the tar members listed are platform files.
+
+path | source | sha256
+----
+.gitignore | [OWN TEXT] the x6870_h781 file plus one `!` line that keeps the touch firmware under `*.img` | b2b22937205f31855571539594dd4a68d4a6239bff5d7ed805d262654ba01850
+.gitattributes | [OWN TEXT] `* -text`: no line-ending or content conversion (the init file and patches are sha-pinned) | 705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da
+MANIFEST | [OWN TEXT] generated: the exact manifest of the ramdisk of the first real build (STATUS FINAL, reviewed) | 1cb81bbf80906bf5ff3f0e829e9d6658f653db76ecc66503e0102b7b13283005
+AndroidProducts.mk | [OWN TEXT] written for this tree | 10aa689a4319c7bb4c7b0ea944bb5d7e7df4c95564b5b97ed2882a952443fe08
+BoardConfig.mk | [OWN TEXT] written for this tree | 12bbab15231d5b12f8d73570affb35999f1da11968037886aa6060b7501b89b4
+LICENSE | [OWN TEXT] copy of the x6870_h781 file | 3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986
+README.md | [OWN TEXT] written for this tree | 361487ef3352fcac995a42ba6179200903ab490a8ca8eaa7bdb86e6c09a9f60f
+device.conf | [OWN TEXT] written for this tree | 96160955ebf5bab5625af87359568f077a1733b6a7d1222df8d86d975b9adae5
+ATTESTATION | [OWN TEXT] phone-test record of this recovery binary | 29962d1e3b33ac7bd7e69314f3d90fb464b56f7b5dd90ad8c5be4afb2faed164
+twrp_x6857b_h782.mk | [OWN TEXT] written for this tree | 7b4c8c400ef72260a93227dd8c90c112d995d3d13f7b904b4598d750af339f93
+vendorsetup.sh | [OWN TEXT] written for this tree | 255592cbc08539b2b29489246ddeeec83e85a9e2b5350effef4919ea399d71f6
+prebuilt/vendor_boot-160SP03.img | phone/vendor_boot_active.img (vendor_boot_a, firmware 160SP03) | f2b7555168c6b153ec806137c509497e901bc600fd708fb87638a5bfc96e00bc
+recovery/root/lib/firmware/hdl_firmware_00.img | dump 2 member phone/fw/hdl_firmware_00.img (the touch controller firmware read from /odm/firmware, slot a, firmware 160SP03; unmodified; 154336 B) | 52a011463d203eda9799be6e28fdffeef53731ee21fd151d13bd65a9af66014f
+recovery/root/lib/modules/adaptive-ts.ko | odm_dlkm_modules.tar member odm_dlkm/lib/modules/adaptive-ts.ko (stock sha256 35f2abd08c5cd295b01195c78ae6f2bd1c02ee79a60e7b0b0bb19df914001547) with ONE byte changed: offset 0x13b9c 0x89 -> 0x09; the result equals the Note 50s patched copy (fd3827b1...) because both stocks are identical | fd3827b1673c59b857abe3a57eccbdefa6d61f39373ad22e6571016d29cc5bb9
+recovery/root/lib/modules/modules.dep | generated: lib/modules/modules.dep of fragment 0 of prebuilt/vendor_boot-160SP03.img (245 lines, verbatim) + 2 touch lines (the same two lines, derived a second time independently, are equal) | 656afd80d5234c9e10d693e55efd11535d0dd8bdf33787714b66563062854da1
+recovery/root/lib/modules/omnivision_td4160.ko | odm_dlkm_modules.tar member odm_dlkm/lib/modules/omnivision_td4160.ko (unmodified) | cf2823aaccaf7b38206b6244947cba93628339db1afb86655cc52ca009416496
+recovery/root/system/etc/init/trustonic_keymint.recovery.rc | [OWN TEXT] copy of x6870_h781's rc (byte-identical; rc 'mobicore -r' list equals the 50x stock trustonic.rc, X2/X5) | e3f64c9d7188728688a1c7095b7c7c534dd353814594c2def98da04a1bf4c20a
+recovery/root/vendor/app/mcRegistry/0706000000000000000000000000004d.tlbin | vendor_tee.tar member vendor/app/mcRegistry/0706000000000000000000000000004d.tlbin (unmodified) | 6f1294f0d11ea9ea88e7074cc007fce3bd67e2ebaee483395297ab206f28af51
+recovery/root/vendor/app/mcRegistry/07061000000000000000000000000000.tlbin | vendor_tee.tar member vendor/app/mcRegistry/07061000000000000000000000000000.tlbin (unmodified) | 3494ae66723cfa013c509a1bb8303f720dc2733d8e6e194e11a0ead8a3828aba
+recovery/root/vendor/app/mcRegistry/07170000000000000000000000000000.drbin | vendor_tee.tar member vendor/app/mcRegistry/07170000000000000000000000000000.drbin (unmodified) | 77a3dc4b8abc89a68a923de3171f12028a43384446cb27c0f50998c3c2b0e7e4
+recovery/root/vendor/bin/mcDriverDaemon | vendor_tee.tar member vendor/bin/mcDriverDaemon (unmodified) | b6276e353574660383d60dd1e9f97b70c024dca39e416f26e17303e6d134f7f8
+recovery/root/vendor/bin/hw/android.hardware.gatekeeper-service.trustonic | vendor_tee.tar member vendor/bin/hw/android.hardware.gatekeeper-service.trustonic (unmodified) | d41b6371ec09416c4a7639c2215b5056cdc35b9ea0ced477b375cd56404b9ec0
+recovery/root/vendor/bin/hw/android.hardware.security.keymint@3.0-service.trustonic | vendor_tee.tar member vendor/bin/hw/android.hardware.security.keymint@3.0-service.trustonic (unmodified) | 5840f87b33697858e2d2b284c7bbb90956e821c1a644c903b96087edee694745
+recovery/root/vendor/etc/vintf/manifest/android.hardware.gatekeeper-service.trustonic.xml | vendor_tee.tar member vendor/etc/vintf/manifest/android.hardware.gatekeeper-service.trustonic.xml (unmodified) | 5b8d1b5eaa71485a1f8bd1aff121d609a6a1102edfbfdd2fe385ac1733cb7285
+recovery/root/vendor/etc/vintf/manifest/android.hardware.security.keymint-service.trustonic.xml | vendor_tee.tar member vendor/etc/vintf/manifest/android.hardware.security.keymint-service.trustonic.xml (unmodified) | 24ec918774ede35aa77a983650f37397abb2392df765336fe31053a2ded19732
+recovery/root/vendor/etc/vintf/manifest/android.hardware.security.secureclock-service.trustonic.xml | vendor_tee.tar member vendor/etc/vintf/manifest/android.hardware.security.secureclock-service.trustonic.xml (unmodified) | 0da6d422d25853fe4286f53d718e9451b87a3a202d20b5f9b806c127ffeef5c0
+recovery/root/vendor/etc/vintf/manifest/android.hardware.security.sharedsecret-service.trustonic.xml | vendor_tee.tar member vendor/etc/vintf/manifest/android.hardware.security.sharedsecret-service.trustonic.xml (unmodified) | f4e85774cd06fc4d355a6ce5e0be738e66d0420bfc0fae5de9b6f5fccacbfaf6
+recovery/root/vendor/lib64/android.hardware.gatekeeper-V1-ndk.so | vendor_tee.tar member vendor/lib64/android.hardware.gatekeeper-V1-ndk.so (unmodified) | 9122ddbd2b1c7883f09bb566ea7481f7eeca16045b63592e770bf6980bccdf54
+recovery/root/vendor/lib64/android.hardware.security.keymint-V3-ndk.so | vendor_tee.tar member vendor/lib64/android.hardware.security.keymint-V3-ndk.so (unmodified) | af603f90ffb2074b472c64105c037882280267037c8cff18e5cd3045a9b6aebd
+recovery/root/vendor/lib64/android.hardware.security.rkp-V3-ndk.so | vendor_tee.tar member vendor/lib64/android.hardware.security.rkp-V3-ndk.so (unmodified) | dfb043cc27d07c6e529eadd6834c7ece2c33301ff6a3393ab1130bb73315b58e
+recovery/root/vendor/lib64/android.hardware.security.secureclock-V1-ndk.so | vendor_tee.tar member vendor/lib64/android.hardware.security.secureclock-V1-ndk.so (unmodified) | f5fa62bed45b2e23407084fba1545a68b601f7e352e70bcbf8f2ce999cf64284
+recovery/root/vendor/lib64/android.hardware.security.sharedsecret-V1-ndk.so | vendor_tee.tar member vendor/lib64/android.hardware.security.sharedsecret-V1-ndk.so (unmodified) | af1aaea3fb22c601c8eb0bddea1fa0026ee2ac8acd74976d5804c739c473afff
+recovery/root/vendor/lib64/libMcClient.so | vendor_tee.tar member vendor/lib64/libMcClient.so (unmodified) | 5b4ae108c03956e17b419538418709aed90d5b8c0f6278134baa30b99c49ece0
+recovery/root/vendor/lib64/libtneclient.so | vendor_tee.tar member vendor/lib64/libtneclient.so (unmodified) | eac5eff4914d2ece19b24fd8ab4e6d92ce695f93f16fbc67ee6231b6a6b74edf
+recovery/root/vendor/lib64/libtranlog.so | vendor_tee.tar member vendor/lib64/libtranlog.so (unmodified) | ef2312ced202db741ec63aa65103c03c9bbbb3949d7bd55176a05c7da9e6a543
