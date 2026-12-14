@@ -58,7 +58,6 @@ Rollback: flash `prebuilt/vendor_boot-160SP03.img` the same way.
 
 - Format Data (refused safely; use factory reset in Android)
 - Zip install (untested), ADB sideload
-- "Install Recovery Ramdisk" is refused (the button is still shown)
 - Other-slot writes (slot switch, flash to both slots, OTA/payload zips) are disabled by design; for a GSI use DSU or the stock recovery's fastbootd
 
 File origins and hashes: `PROVENANCE.txt`.
