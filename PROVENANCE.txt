@@ -1,11 +1,11 @@
-PROVENANCE.txt: every file of this device tree (device_infinix_x6857b_h782, Infinix Note 50x, X6857B), its source and sha256.
-Dump: one 50x phone, archive x50x_dump.zip (firmware X6857B-16.3.0.160SP03, slot _a), zip sha256 b0726a20...f8db. Members used:
+PROVENANCE.txt: every file of this device tree (device_infinix_x6857b_h782, Infinix Note 50X 5G+, X6857 and X6857B), its source and sha256.
+Dump: one 50X phone (X6857B), archive x50x_dump.zip (firmware X6857B-16.3.0.160SP03, slot _a), zip sha256 b0726a20...f8db. Members used:
   phone/vendor_tee.tar        sha256 eb1ecbe2131e6b3213b4c7c3f61916c25c2bda90014412613c7a43ce7c01f94f
   phone/odm_dlkm_modules.tar  sha256 d505b82d10c9ddf0f96925558d64cb862569bafdc8a87d2545a0d0c0b50d31df
   phone/vendor_boot_active.img sha256 f2b7555168c6b153ec806137c509497e901bc600fd708fb87638a5bfc96e00bc (vendor_boot_a; also vendor_boot_a_50X.img, hashes.txt)
-Dump 2: the same 50x phone, second archive (firmware 160SP03, slot _a); member used: phone/fw/hdl_firmware_00.img.
-RULE: no file below comes from the Note 50s dump, and the 50s tree carries no 50x file. Files marked [OWN TEXT] are written by this project
-(no stock bytes). The trustonic rc is OUR text, byte-identical to the one of x6870_h781 (by design: the 50x decrypts like the 50s; phone-tested 2026-12-14).
+Dump 2: the same 50X phone, second archive (firmware 160SP03, slot _a); member used: phone/fw/hdl_firmware_00.img.
+RULE: no file below comes from the Note 50s dump, and the 50s tree carries no 50X file. Files marked [OWN TEXT] are written by this project
+(no stock bytes). The trustonic rc is OUR text, byte-identical to the one of x6870_h781 (by design: the 50X decrypts like the 50s; phone-tested 2026-12-14).
 The vendor/etc/vintf/manifest.xml stub is NOT repeated here: it is the common repo's own stub (identical path), merged from mt6878-common.
 No unit-specific value (serial, IMEI, MAC, account) is in this tree: the tar members listed are platform files.
 
@@ -14,20 +14,20 @@ path | source | sha256
 .gitignore | [OWN TEXT] the x6870_h781 file plus one `!` line that keeps the touch firmware under `*.img` | b2b22937205f31855571539594dd4a68d4a6239bff5d7ed805d262654ba01850
 .gitattributes | [OWN TEXT] `* -text`: no line-ending or content conversion (the init file and patches are sha-pinned) | 705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da
 MANIFEST | [OWN TEXT] generated: the exact manifest of the ramdisk of the first real build (STATUS FINAL, reviewed) | ca0faf177fc4ef17d9c8898b1c685045f3e5c0f4a2a825ff3872c92a317754e1
-AndroidProducts.mk | [OWN TEXT] written for this tree | 10aa689a4319c7bb4c7b0ea944bb5d7e7df4c95564b5b97ed2882a952443fe08
-BoardConfig.mk | [OWN TEXT] written for this tree | 12bbab15231d5b12f8d73570affb35999f1da11968037886aa6060b7501b89b4
+AndroidProducts.mk | [OWN TEXT] written for this tree | 18f8493271bedf3ad1c4eb819f775aa54bb3223ab21ff48c217ec53cbcfa89b9
+BoardConfig.mk | [OWN TEXT] written for this tree | 52109eaefef13be6ef9c8b34a03f37b3947d1bb7195b0b822399def7ef47148e
 LICENSE | [OWN TEXT] copy of the x6870_h781 file | 3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986
-README.md | [OWN TEXT] written for this tree | 42fe671af6ae5cfc5c000e767f1395a225f1d4a53553a8519f8a9045b0c7b89d
-device.conf | [OWN TEXT] written for this tree | 855277428dd7e96a1f624780f63f6b23403ebd286f4e5c4ebcb3a390bde214af
+README.md | [OWN TEXT] written for this tree | 9e120af7cb1e2e64feb856e273f2f7f3c87f65d764761d595b14ceea7a35e1f1
+device.conf | [OWN TEXT] written for this tree | ef759eb6f7cd6dbe4b2797b249c5c57636520156f9bcffbb30d76a039e59b14c
 ATTESTATION | [OWN TEXT] phone-test record of this recovery binary | 98dcfb2d540d19dc0dc24ebe238d6eb2695af6ad220cf10948f5b43e905c844d
-twrp_x6857b_h782.mk | [OWN TEXT] written for this tree | 7b4c8c400ef72260a93227dd8c90c112d995d3d13f7b904b4598d750af339f93
-vendorsetup.sh | [OWN TEXT] written for this tree | 255592cbc08539b2b29489246ddeeec83e85a9e2b5350effef4919ea399d71f6
+twrp_x6857b_h782.mk | [OWN TEXT] written for this tree | db2b2d0558069ef60038848565afc79aa0bce2c2447d1d433db575a4200fff64
+vendorsetup.sh | [OWN TEXT] written for this tree | 341d651fb038d1fe946cb18d6396c6711126ffc32d0e1f2af1b8893da70992e4
 prebuilt/vendor_boot-160SP03.img | phone/vendor_boot_active.img (vendor_boot_a, firmware 160SP03) | f2b7555168c6b153ec806137c509497e901bc600fd708fb87638a5bfc96e00bc
 recovery/root/lib/firmware/hdl_firmware_00.img | dump 2 member phone/fw/hdl_firmware_00.img (the touch controller firmware read from /odm/firmware, slot a, firmware 160SP03; unmodified; 154336 B) | 52a011463d203eda9799be6e28fdffeef53731ee21fd151d13bd65a9af66014f
 recovery/root/lib/modules/adaptive-ts.ko | odm_dlkm_modules.tar member odm_dlkm/lib/modules/adaptive-ts.ko (stock sha256 35f2abd08c5cd295b01195c78ae6f2bd1c02ee79a60e7b0b0bb19df914001547) with ONE byte changed: offset 0x13b9c 0x89 -> 0x09; the result equals the Note 50s patched copy (fd3827b1...) because both stocks are identical | fd3827b1673c59b857abe3a57eccbdefa6d61f39373ad22e6571016d29cc5bb9
 recovery/root/lib/modules/modules.dep | generated: lib/modules/modules.dep of fragment 0 of prebuilt/vendor_boot-160SP03.img (245 lines, verbatim) + 2 touch lines (the same two lines, derived a second time independently, are equal) | 656afd80d5234c9e10d693e55efd11535d0dd8bdf33787714b66563062854da1
 recovery/root/lib/modules/omnivision_td4160.ko | odm_dlkm_modules.tar member odm_dlkm/lib/modules/omnivision_td4160.ko (unmodified) | cf2823aaccaf7b38206b6244947cba93628339db1afb86655cc52ca009416496
-recovery/root/system/etc/init/trustonic_keymint.recovery.rc | [OWN TEXT] copy of x6870_h781's rc (byte-identical; rc 'mobicore -r' list equals the 50x stock trustonic.rc, X2/X5) | e3f64c9d7188728688a1c7095b7c7c534dd353814594c2def98da04a1bf4c20a
+recovery/root/system/etc/init/trustonic_keymint.recovery.rc | [OWN TEXT] copy of x6870_h781's rc (byte-identical; rc 'mobicore -r' list equals the 50X stock trustonic.rc, X2/X5) | e3f64c9d7188728688a1c7095b7c7c534dd353814594c2def98da04a1bf4c20a
 recovery/root/vendor/app/mcRegistry/0706000000000000000000000000004d.tlbin | vendor_tee.tar member vendor/app/mcRegistry/0706000000000000000000000000004d.tlbin (unmodified) | 6f1294f0d11ea9ea88e7074cc007fce3bd67e2ebaee483395297ab206f28af51
 recovery/root/vendor/app/mcRegistry/07061000000000000000000000000000.tlbin | vendor_tee.tar member vendor/app/mcRegistry/07061000000000000000000000000000.tlbin (unmodified) | 3494ae66723cfa013c509a1bb8303f720dc2733d8e6e194e11a0ead8a3828aba
 recovery/root/vendor/app/mcRegistry/07170000000000000000000000000000.drbin | vendor_tee.tar member vendor/app/mcRegistry/07170000000000000000000000000000.drbin (unmodified) | 77a3dc4b8abc89a68a923de3171f12028a43384446cb27c0f50998c3c2b0e7e4
