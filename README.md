@@ -1,12 +1,13 @@
-# OrangeFox device tree for the Infinix Note 50x (X6857B)
+# OrangeFox device tree for the Infinix Note 50X 5G+ (X6857, X6857B)
 
-Unofficial OrangeFox `fox_14.1` recovery for the **Infinix Note 50x (X6857B)**, codename `x6857b_h782`. Use at your own risk.
+Unofficial OrangeFox `fox_14.1` recovery for the **Infinix Note 50X 5G+ (X6857 global, X6857B India)**, codename `x6857b_h782`. Use at your own risk.
 
 | | |
 |---|---|
-| Device | Infinix Note 50x (X6857B), `ro.product.device` = `Infinix-X6857B` |
+| Device | Infinix Note 50X 5G+ |
+| Models | X6857 (global, `Infinix-X6857`) and X6857B (India, `Infinix-X6857B`); one image, works on both |
 | SoC | MediaTek MT6878 |
-| Firmware | X6857B-16.3.0.160SP03 (Android 16) |
+| Firmware | 16.3.0.160SP03 (Android 16) |
 | Display | 720x1600 |
 | Recovery | `vendor_boot` (header v4), Virtual A/B, one image for both slots |
 | Common tree | [device_infinix_mt6878_common](https://github.com/sohamxda7/device_infinix_mt6878_common), commit pinned in `device.conf` |
@@ -34,7 +35,7 @@ See the [common tree](https://github.com/sohamxda7/device_infinix_mt6878_common#
 bash device/infinix/mt6878-common/tools/build.sh x6857b_h782
 ```
 
-Flash to the active slot only, on firmware X6857B-16.3.0.160SP03:
+Flash to the active slot only, on firmware 16.3.0.160SP03:
 
 ```bash
 fastboot getvar current-slot        # a or b

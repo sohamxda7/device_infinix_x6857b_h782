@@ -1,4 +1,4 @@
-# AndroidProducts.mk - Infinix Note 50x (x6857b_h782)
+# AndroidProducts.mk - Infinix Note 50X 5G+ (x6857b_h782)
 # Registers the product and the lunch choices (OrangeFox fox_14.1 on the twrp-14 base).
 
 PRODUCT_MAKEFILES += \

@@ -1,5 +1,5 @@
 #!/bin/bash
-# vendorsetup.sh (DEVICE) - Infinix Note 50x (x6857b_h782) - OrangeFox fox_14.1
+# vendorsetup.sh (DEVICE) - Infinix Note 50X 5G+ (x6857b_h782) - OrangeFox fox_14.1
 # ---------------------------------------------------------------------------
 # build/envsetup.sh sources every vendorsetup.sh under device/ in the caller's shell. This file holds the values that are
 # per device and are read from the ENVIRONMENT (OrangeFox reads FOX_*/OF_* from the environment, wiki dev/building), so it is

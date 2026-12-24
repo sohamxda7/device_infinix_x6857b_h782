@@ -1,5 +1,5 @@
 #
-# twrp_x6857b_h782.mk - OrangeFox (fox_14.1) product for Infinix Note 50x (X6857B)
+# twrp_x6857b_h782.mk - OrangeFox (fox_14.1) product for Infinix Note 50X 5G+ (X6857, X6857B)
 # Product name keeps the twrp_ prefix: OrangeFox's lunch recipe is `lunch twrp_<device>-ap2a-eng` (wiki dev/building).
 # Everything platform-wide (dynamic partitions, Virtual A/B, security patch levels, AOSP and recovery base products)
 # is in the common product file. PRODUCT_DEVICE x6857b_h782 and PRODUCT_NAME twrp_x6857b_h782 (the lunch product and TARGET_PRODUCT are twrp_x6857b_h782; OrangeFox_vendor.sh:40,1839 takes the 2nd '_' field, x6857b, and names its OUTPUT fox_x6857b)
